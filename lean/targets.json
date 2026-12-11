@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-184959-A1C9-HeraldingRateBoundsUnderPhotonDistinguishability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every admissible Fourier or Hadamard protocol and every integer \\(0\\le k\\le n\\), take any one-photon-per-mode input \\(\\lvert\\eta\\rangle\\) with exactly \\(k\\) distinguishability errors and any such input \\(\\lvert\\Delta\\rangle\\) whose \\(n\\) internal labels are pairwise distinct and nonzero. The conjecture asserts\n\\[\nh_n(\\Phi_0)\\le h_n(\\lvert\\eta_+\\rangle\\langle\\eta_+\\rvert)\n    \\le h_n(\\lvert\\Delta_+\\rangle\\langle\\Delta_+\\rvert).\n\\]\nIn particular, for the uniform random-source model with any positive number of error labels and for its orthogonal bad-bits limit, the corresponding mixture with exactly \\(k\\) errors satisfies\n\\[\n\\frac{1}{n}h_n(\\Phi_0)\\le h_n(\\Phi_k)\n    \\le \\frac{\\gcd(k,n)}{n}\\,h_n(\\lvert\\Delta_+\\rangle\\langle\\Delta_+\\rvert).\n\\]",
+          "title": "Heralding rate bounds under photon distinguishability",
+          "value": "For each admissible protocol, the error-free input and the group-symmetrized fully distinguishable input give lower and upper bounds for the heralding rate of every group-symmetrized input of the specified form. The conjecture also gives the stated bounds for each fixed-error-count mixture."
+        },
+        "zh": {
+          "statement": "对每个符合下述条件的 Fourier 或 Hadamard 协议及每个整数 \\(0\\le k\\le n\\)，任取每个模式恰有一个光子且恰有 \\(k\\) 处可区分性误差的输入 \\(\\lvert\\eta\\rangle\\)，并任取同样每个模式恰有一个光子且 \\(n\\) 个内部标签两两不同、均非零的输入 \\(\\lvert\\Delta\\rangle\\)。猜想断言\n\\[\nh_n(\\Phi_0)\\le h_n(\\lvert\\eta_+\\rangle\\langle\\eta_+\\rvert)\n    \\le h_n(\\lvert\\Delta_+\\rangle\\langle\\Delta_+\\rvert).\n\\]\n特别地，在误差标签数为任意正整数的均匀随机源模型及其正交坏位极限中，恰有 \\(k\\) 处误差的相应混合态满足\n\\[\n\\frac{1}{n}h_n(\\Phi_0)\\le h_n(\\Phi_k)\n    \\le \\frac{\\gcd(k,n)}{n}\\,h_n(\\lvert\\Delta_+\\rangle\\langle\\Delta_+\\rvert).\n\\]",
+          "title": "光子可区分性误差下的预示率界",
+          "value": "对每个符合条件的协议，无误差输入与完全可区分输入的群对称化态分别给出所有指定形式的群对称化输入的预示率下界和上界。猜想还给出固定误差数的混合态的预示率界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jason Saied",
+          "Jeffrey Marshall",
+          "Namit Anand",
+          "Eleanor G. Rieffel"
+        ],
+        "locator": "Section Three, subsection D, Conjecture Three dot Fourteen, equations Three dot Seventeen and Three dot Eighteen, page 18 of arXiv version four.",
+        "path": "README.md",
+        "prior_credit": "Saied, Marshall, Anand, and Rieffel posed the conjecture in their 2025 paper. The same paper proves the reduction from heralding to a measurement on the first output mode for group-invariant inputs in the specified protocols.",
+        "revision": "5ca93fa0c8f469f5ad816b38dcef4cc06adec095",
+        "sha256": "e8f587866ab18d4e57c2bb16f940a24e22c5ade51d1db9bca732df1f5100f504"
+      },
+      "state": "preparing",
+      "target_digest": "62d0d5649c72a3f4e3284f1da64a43f1ddd5eb4e17251c9ac8c3966ae0e4abde"
+    }
+  }
 }
