@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest included Fourier size is three. The paper excludes size two because the two-mode transform has no ideal patterns.",
+      "clause": "fourier-protocol",
+      "conclusion": "The whole protocol proposition, including both kinds of bound, is required at each admissible cyclic size.",
+      "definitions": "The size of a Fourier instance is one more than the natural index used in Lean. Adding the group index on the finite residue type gives cyclic mode translations.",
+      "dependencies": "Section Three A defines the discrete Fourier transform. Appendix A subsection Two describes the cyclic translation symmetry, and Theorems Three dot Eleven and Twelve give the ideal-event reduction.",
+      "hypotheses": "Lean requires a prime base, a positive exponent and a prime-power size strictly above two, as in the indicated Fourier regime.",
+      "nonvacuity": "The size three instance is obtained from the prime three and exponent one, and the mode group then has exactly three translations.",
+      "quantifiers": "Every natural prime base and every positive integral exponent are represented by the quantified Lean size parameters.",
+      "scope_and_credit": "The prime-power Fourier family belongs to the original formulation of Conjecture Three dot Fourteen by Saied, Marshall, Anand and Rieffel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two binary factors give the first allowed Hadamard size, four. The one-factor case is excluded by the convention in Section Three A.",
+      "clause": "hadamard-protocol",
+      "conclusion": "All pure and mixed bounds are asserted for every admitted binary translation group at its own fixed size.",
+      "definitions": "The functions from the coordinate index type to the two-element residue type represent binary strings. Mode translation is pointwise addition modulo two.",
+      "dependencies": "Section Three A introduces the Sylvester transform. Appendix A subsection Three gives its componentwise binary symmetry and Theorem Three dot Twelve applies the ideal-event reduction.",
+      "hypotheses": "The admissible transform is the Sylvester tensor power of the normalized two-mode Hadamard matrix, and its dimension is the corresponding power of two.",
+      "nonvacuity": "There are four binary strings of length two and their translation action is regular. In particular this is a valid protocol instance.",
+      "quantifiers": "Lean requires the protocol proposition for every natural number of binary coordinates at least two.",
+      "scope_and_credit": "The Hadamard family is explicitly included by the four source authors in Conjecture Three dot Fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All-zero labels are fixed by the entire group. A pairwise-distinct labeling is fixed only by the identity, since a translation preserving an injective map fixes all the modes.",
+      "clause": "internal-labels-and-group-projection",
+      "conclusion": "The symmetrized rate divides the sum of matrix elements over translations by the stabilizer size. The original-input heralding rate instead divides that same sum by the group size.",
+      "definitions": "Natural labels preserve the equality relation of the orthonormal internal basis. The error count is the support cardinality away from zero. The group sum defines the invariant projection after normalization.",
+      "dependencies": "Equation Two dot Thirteen describes the normalized occupation states. Theorem Three dot Twelve relates symmetrization to original heralding through the square of their overlap, equal to the stabilizer size divided by the group size for these orthonormal orbit states.",
+      "hypotheses": "Both protocol actions are regular translations. The input can use repeated positive labels and the group sum includes repetitions when translations fix the label assignment.",
+      "nonvacuity": "The identity belongs to the stabilizer for every labeling, so the normalization of the symmetrized rate always has a positive denominator.",
+      "quantifiers": "An input assigns one internal label to every spatial mode, and the orbit sum runs through all elements of the corresponding regular mode group.",
+      "scope_and_credit": "The group projection and error-count conventions belong to the source authors. The orbit sum is their specialization to the finite label encoding used by this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero assignment is already invariant. The fully distinct reference is symmetrized before its rate is used at the upper endpoint.",
+      "clause": "ideal-event-and-kernel",
+      "conclusion": "Each kernel term uses the zero-mode projection for exactly one factor and its complement for all others. This evaluates the matrix element of the one-photon event, whose all-zero-label specialization defines the ideal rate.",
+      "definitions": "An ideal output pattern has one photon in mode zero and nonzero amplitude from the error-free input. The common constant first row gives the pulled-back zero-mode projection with entries equal to the reciprocal of the size.",
+      "dependencies": "Equation Three dot One defines the post-selected event. Theorem Three dot Twelve part three gives its one-mode reduction, and Appendix B subsection One gives the uniform projection entries. Bosonic symmetrization turns the two particle-permutation sums into a single relative-permutation sum.",
+      "hypotheses": "The ideal-event reduction applies to group-invariant input under these chosen transforms. The complement of the zero-mode projection is the Kronecker delta minus the reciprocal of the size.",
+      "nonvacuity": "Each permitted mode set is nonempty and its size is positive. The inner sum runs over existing choices of the one factor detected in mode zero.",
+      "quantifiers": "At a fixed admissible size the kernel takes two one-label-per-mode assignments and sums matrix elements over the relative permutation and the selected one-photon factor.",
+      "scope_and_credit": "The reduction used to interpret the target is a result of the paper by Saied, Marshall, Anand and Rieffel. The inequalities using the resulting rates are their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero errors the first comparison is equality. The second is equality if the ordinary labeling is the reference assignment. All modes in error alone can still permit repeat labels in the ordinary assignment.",
+      "clause": "pure-symmetrized-bounds",
+      "conclusion": "The ideal rate is at most the symmetrized ordinary rate, which is at most the symmetrized reference rate. The two directions in Lean match the weak inequalities in the source.",
+      "definitions": "The ideal rate is the rate for all-zero labels. The two other quantities are rates for normalized symmetry projections of the ordinary and fully distinguishable inputs.",
+      "dependencies": "The probability meanings follow from the finite matrix-element and orbit normalizers. Appendix B subsection Three supplies the one-error specialization of the ideal lower endpoint.",
+      "hypotheses": "Every mode initially contains one photon. The ordinary internal labels may repeat, and every label of the comparison state is positive and distinct.",
+      "nonvacuity": "There are arbitrary assignments including the constant zero assignment. Enumerating the finite modes by distinct positive labels supplies the required comparison state for every protocol.",
+      "quantifiers": "The first conjunction quantifies over every ordinary labeling and every injective positive reference labeling at the same protocol. The ordinary labeling determines an error count between zero and the size.",
+      "scope_and_credit": "This is the full pure-state claim in the authors’ original Equation Three dot Seventeen. Its quantification concerns one fixed protocol at a time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero errors the support consists of the single all-zero assignment. At full error count all assignments are nonzero and the upper coefficient is one. A single allowed nonzero label is permitted.",
+      "clause": "uniform-random-source-bounds",
+      "conclusion": "The ensemble rate is bounded below by the ideal rate divided by the size and above by the distinct-reference symmetrized rate multiplied by the greatest common divisor of the error count and size divided by the size.",
+      "definitions": "The finite source is indexed by labels from zero through the positive count, with exactly the specified number of indices assigned nonzero labels. Each filtered assignment receives the same weight.",
+      "dependencies": "Equations Two dot Nine and Two dot Fourteen and Appendix B define the ensemble. Formula Three dot Fourteen supplies the overlap factor. Any stabilizer acts freely on the mode set and preserves the error support, hence its size divides both the mode count and the error count.",
+      "hypotheses": "The bound uses the original-input heralding rate for the mixture components and the group-symmetrized rate for the distinct comparator. The finite source may assign the same error label to more than one mode.",
+      "nonvacuity": "A subset of the chosen size can be filled with the first positive label and all remaining modes filled with zero, so the filtering leaves a nonempty ensemble.",
+      "quantifiers": "For every positive allowed label count and every error count between zero and the mode count, Lean includes the uniform average for every admissible reference labeling.",
+      "scope_and_credit": "Equation Three dot Eighteen is stated by the authors as a consequence of Equation Three dot Seventeen, with the finite uniform source definitions given in the same paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero errors the only support is empty. At full error count the sole support yields the unprojected reference assignment. Its normalization is still the one for the ordinary input rate.",
+      "clause": "orthogonal-bad-bits-bounds",
+      "conclusion": "The support-averaged ordinary heralding rate is subject to the same lower and upper coefficients as the finite uniform mixture, in the directions from Equation Three dot Eighteen.",
+      "definitions": "A support chooses the modes that carry errors. Lean gives each such mode its own positive label from the reference injection and assigns zero to every mode outside the support.",
+      "dependencies": "Equation Two dot Eleven and Appendix B distinguish this ensemble from the finite random-label source. Its rate is a uniform average by linearity of the probability in the input density matrix.",
+      "hypotheses": "The labels for the selected modes are orthogonal to one another and to the ideal state, as required by the orthogonal bad-bits model, and all supports have equal weight.",
+      "nonvacuity": "A finite mode set of size at least the error count has a subset of the required size, and injective positive mode labels exist by finite enumeration.",
+      "quantifiers": "The last clause averages over every subset of modes of the chosen error count, including the empty subset and the full set of modes.",
+      "scope_and_credit": "The orthogonal bad-bits limit is the source authors’ second ensemble for the fixed-error-count consequence. The two ensembles implement the same inequality from their conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1807cac3ac0a4fe5ec68af58ac8c27ca6a87e17d3db75efd1c88af2382df1cb",
+  "repository": "lean4human/L4H-20261211-184959-A1C9-HeraldingRateBoundsUnderPhotonDistinguishability",
+  "reviewer_operation": "site-review-RGj-Ws-aPFK80kpsrBGxfnhO3Rul8T3mTGiPH9ylMOE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Three dot Fourteen gives one pair of inequalities for pure group-symmetrized inputs and a second pair for fixed-error-count mixtures. The frozen target covers both admissible protocol families, quantifies over all label layouts and the specified fully distinct reference layouts, and realizes both source ensembles at every error count. The finite permutation matrix element and the stabilizer normalization recover the source heralding rates by Theorem Three dot Twelve. Both inequalities retain their original weak direction and the mixture upper coefficient retains the greatest common divisor.",
+  "source_digest": "e8f587866ab18d4e57c2bb16f940a24e22c5ade51d1db9bca732df1f5100f504",
+  "target_id": "proposition"
+}

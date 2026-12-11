@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the \\(n\\)-point discrete Fourier transform \\(F_n\\) when \\(n=p^d>2\\), where \\(p\\) is prime and \\(d\\ge 1\\). Its group \\(G\\) acts by cyclic translations of the mode indices. For the Sylvester Hadamard transform \\(H_n=H^{\\otimes d}\\), use \\(n=2^d\\) with \\(d\\ge 2\\), where \\(H\\) is the normalized two-mode Hadamard matrix. Here \\(G\\) acts by bitwise addition modulo two on the \\(d\\)-bit mode indices.",
+      "id": "fourier-protocol",
+      "lean_fragment": "    (∀ n p d : ℕ, 2 < n + 1 → Nat.Prime p → 0 < d → n + 1 = p ^ d →\n      protocol (Fin (n + 1)) (fun g i => i + g)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the \\(n\\)-point discrete Fourier transform \\(F_n\\) when \\(n=p^d>2\\), where \\(p\\) is prime and \\(d\\ge 1\\). Its group \\(G\\) acts by cyclic translations of the mode indices. For the Sylvester Hadamard transform \\(H_n=H^{\\otimes d}\\), use \\(n=2^d\\) with \\(d\\ge 2\\), where \\(H\\) is the normalized two-mode Hadamard matrix. Here \\(G\\) acts by bitwise addition modulo two on the \\(d\\)-bit mode indices.",
+      "id": "hadamard-protocol",
+      "lean_fragment": "    (∀ d : ℕ, 2 ≤ d → protocol (Fin d → Fin 2) (fun g i j => i j + g j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pure input of the specified form has one photon in each mode, with an internal basis label \\(a_i\\) in mode \\(i\\). The internal basis is orthonormal, label \\(0\\) is ideal, and the number of errors is \\(\\#\\{i:a_i\\ne 0\\}\\). Error labels may repeat in \\(\\lvert\\eta\\rangle\\). For any such pure state \\(\\lvert\\psi\\rangle\\), \\(\\lvert\\psi_+\\rangle\\) is its normalized projection onto the \\(G\\)-invariant subspace, obtained by summing the translated input vectors and normalizing the sum.",
+      "id": "internal-labels-and-group-projection",
+      "lean_fragment": "    let modes : Finset I := Finset.univ\n    let translated (g : I) (labels : I → ℕ) : I → ℕ := fun i => labels (translate g i)\n    let kernel (a b : I → ℕ) : ℚ :=\n      (Finset.univ : Finset (Equiv.Perm I)).sum fun permutation =>\n        if ∀ i : I, a i = b (permutation i) then\n          inverseSize * modes.sum (fun selected =>\n            (modes.erase selected).prod fun i =>\n              (if i = permutation i then (1 : ℚ) else 0) - inverseSize)\n        else 0\n    let orbitSum (labels : I → ℕ) : ℚ :=\n      modes.sum fun g => kernel labels (translated g labels)\n    let stabilizerSize (labels : I → ℕ) : ℕ :=\n      (modes.filter fun g => translated g labels = labels).card\n    let symmetrizedRate (labels : I → ℕ) : ℚ :=\n      orbitSum labels / (stabilizerSize labels : ℚ)\n    let heraldingRate (labels : I → ℕ) : ℚ := orbitSum labels / (n : ℚ)\n    let idealRate : ℚ := symmetrizedRate (fun _ => 0)\n    let errorCount (labels : I → ℕ) : ℕ := (modes.filter fun i => labels i ≠ 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The heralding rate \\(h_n(\\rho)\\) is the probability, after the transform, of observing an ideal output occupation pattern. A pattern is ideal if its occupation in output mode \\(0\\) is \\(1\\) and its amplitude from the input with every label equal to \\(0\\) is nonzero. That error-free input has density matrix \\(\\Phi_0\\).",
+      "id": "ideal-event-and-kernel",
+      "lean_fragment": "    let n := Fintype.card I\n    let inverseSize : ℚ := 1 / (n : ℚ)\n    let modes : Finset I := Finset.univ\n    let translated (g : I) (labels : I → ℕ) : I → ℕ := fun i => labels (translate g i)\n    let kernel (a b : I → ℕ) : ℚ :=\n      (Finset.univ : Finset (Equiv.Perm I)).sum fun permutation =>\n        if ∀ i : I, a i = b (permutation i) then\n          inverseSize * modes.sum (fun selected =>\n            (modes.erase selected).prod fun i =>\n              (if i = permutation i then (1 : ℚ) else 0) - inverseSize)\n        else 0\n    let orbitSum (labels : I → ℕ) : ℚ :=\n      modes.sum fun g => kernel labels (translated g labels)\n    let stabilizerSize (labels : I → ℕ) : ℕ :=\n      (modes.filter fun g => translated g labels = labels).card\n    let symmetrizedRate (labels : I → ℕ) : ℚ :=\n      orbitSum labels / (stabilizerSize labels : ℚ)\n    let heraldingRate (labels : I → ℕ) : ℚ := orbitSum labels / (n : ℚ)\n    let idealRate : ℚ := symmetrizedRate (fun _ => 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every admissible Fourier or Hadamard protocol and every integer \\(0\\le k\\le n\\), take any one-photon-per-mode input \\(\\lvert\\eta\\rangle\\) with exactly \\(k\\) distinguishability errors and any such input \\(\\lvert\\Delta\\rangle\\) whose \\(n\\) internal labels are pairwise distinct and nonzero. The conjecture asserts\n\\[\nh_n(\\Phi_0)\\le h_n(\\lvert\\eta_+\\rangle\\langle\\eta_+\\rvert)\n    \\le h_n(\\lvert\\Delta_+\\rangle\\langle\\Delta_+\\rvert).\n\\]",
+      "id": "pure-symmetrized-bounds",
+      "lean_fragment": "    let idealRate : ℚ := symmetrizedRate (fun _ => 0)\n    let errorCount (labels : I → ℕ) : ℕ := (modes.filter fun i => labels i ≠ 0).card\n    (∀ (labels distinctLabels : I → ℕ),\n      Function.Injective distinctLabels → (∀ i, distinctLabels i ≠ 0) →\n      idealRate ≤ symmetrizedRate labels ∧\n        symmetrizedRate labels ≤ symmetrizedRate distinctLabels) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, for the uniform random-source model with any positive number of error labels and for its orthogonal bad-bits limit, the corresponding mixture with exactly \\(k\\) errors satisfies\n\\[\n\\frac{1}{n}h_n(\\Phi_0)\\le h_n(\\Phi_k)\n    \\le \\frac{\\gcd(k,n)}{n}\\,h_n(\\lvert\\Delta_+\\rangle\\langle\\Delta_+\\rvert).\n\\]\n\n## Source or original work\n\nJason Saied, Jeffrey Marshall, Namit Anand, and Eleanor G. Rieffel. General protocols for the efficient distillation of indistinguishable photons. Physical Review Applied, volume 23, article 034079, 2025. Section Three, subsection D, Conjecture Three dot Fourteen, equations Three dot Seventeen and Three dot Eighteen, page 18 of arXiv version four.\n\n## Definitions and assumptions\n\nUse the \\(n\\)-point discrete Fourier transform \\(F_n\\) when \\(n=p^d>2\\), where \\(p\\) is prime and \\(d\\ge 1\\). Its group \\(G\\) acts by cyclic translations of the mode indices. For the Sylvester Hadamard transform \\(H_n=H^{\\otimes d}\\), use \\(n=2^d\\) with \\(d\\ge 2\\), where \\(H\\) is the normalized two-mode Hadamard matrix. Here \\(G\\) acts by bitwise addition modulo two on the \\(d\\)-bit mode indices.\n\nA pure input of the specified form has one photon in each mode, with an internal basis label \\(a_i\\) in mode \\(i\\). The internal basis is orthonormal, label \\(0\\) is ideal, and the number of errors is \\(\\#\\{i:a_i\\ne 0\\}\\). Error labels may repeat in \\(\\lvert\\eta\\rangle\\). For any such pure state \\(\\lvert\\psi\\rangle\\), \\(\\lvert\\psi_+\\rangle\\) is its normalized projection onto the \\(G\\)-invariant subspace, obtained by summing the translated input vectors and normalizing the sum.\n\nThe heralding rate \\(h_n(\\rho)\\) is the probability, after the transform, of observing an ideal output occupation pattern. A pattern is ideal if its occupation in output mode \\(0\\) is \\(1\\) and its amplitude from the input with every label equal to \\(0\\) is nonzero. That error-free input has density matrix \\(\\Phi_0\\).\n\nFor \\(R\\ge 1\\), the uniform random-source mixture \\(\\Phi_k\\) puts equal weight on all assignments with exactly \\(k\\) nonzero labels drawn from \\(\\{1,\\ldots,R\\}\\). In the orthogonal bad-bits limit, each mode has its own distinct nonzero error label, and \\(\\Phi_k\\) puts equal weight on all choices of the \\(k\\) error modes.",
+      "id": "uniform-random-source-bounds",
+      "lean_fragment": "    (∀ (distinctLabels : I → ℕ),\n      Function.Injective distinctLabels → (∀ i, distinctLabels i ≠ 0) →\n      ∀ (k : ℕ), k ≤ n →\n        let bounds (rate : ℚ) : Prop :=\n          inverseSize * idealRate ≤ rate ∧\n            rate ≤ (Nat.gcd k n : ℚ) * inverseSize * symmetrizedRate distinctLabels\n        (∀ errorLabels : ℕ, 0 < errorLabels →\n          let inputs := (Finset.univ : Finset (I → Fin (errorLabels + 1))).filter\n            (fun labels => errorCount (fun i => (labels i).val) = k)\n          bounds ((inputs.sum fun labels => heraldingRate (fun i => (labels i).val)) /\n            (inputs.card : ℚ))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(R\\ge 1\\), the uniform random-source mixture \\(\\Phi_k\\) puts equal weight on all assignments with exactly \\(k\\) nonzero labels drawn from \\(\\{1,\\ldots,R\\}\\). In the orthogonal bad-bits limit, each mode has its own distinct nonzero error label, and \\(\\Phi_k\\) puts equal weight on all choices of the \\(k\\) error modes.",
+      "id": "orthogonal-bad-bits-bounds",
+      "lean_fragment": "    (∀ (distinctLabels : I → ℕ),\n      Function.Injective distinctLabels → (∀ i, distinctLabels i ≠ 0) →\n      ∀ (k : ℕ), k ≤ n →\n        let bounds (rate : ℚ) : Prop :=\n          inverseSize * idealRate ≤ rate ∧\n            rate ≤ (Nat.gcd k n : ℚ) * inverseSize * symmetrizedRate distinctLabels\n        (∀ errorLabels : ℕ, 0 < errorLabels →\n          let inputs := (Finset.univ : Finset (I → Fin (errorLabels + 1))).filter\n            (fun labels => errorCount (fun i => (labels i).val) = k)\n          bounds ((inputs.sum fun labels => heraldingRate (fun i => (labels i).val)) /\n            (inputs.card : ℚ))) ∧\n        (let supports := modes.powersetCard k\n         bounds ((supports.sum fun support =>\n           heraldingRate (fun i => if i ∈ support then distinctLabels i else 0)) /\n           (supports.card : ℚ))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ca93fa0c8f469f5ad816b38dcef4cc06adec095",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture compares every group-symmetrized input with the error-free and fully distinguishable endpoints. Its stated consequence bounds the average for each fixed error count, with an upper factor determined by the greatest common divisor of the error count and the number of modes.",
+      "credit": "Jason Saied, Jeffrey Marshall, Namit Anand and Eleanor G. Rieffel posed Conjecture Three dot Fourteen. Their paper proves the reduction to a single output mode and the single-error case, and states the fixed-error-count bounds as a consequence of the conjecture.",
+      "motivation": "Heralding probability controls how often photon distillation yields a usable output. Bounds on that probability describe the effect of distinguishability errors at a fixed protocol size.",
+      "statement": "For every admissible Fourier or Hadamard protocol and every integer \\(0\\le k\\le n\\), take any one-photon-per-mode input \\(\\lvert\\eta\\rangle\\) with exactly \\(k\\) distinguishability errors and any such input \\(\\lvert\\Delta\\rangle\\) whose \\(n\\) internal labels are pairwise distinct and nonzero. The conjecture asserts\n\\[\nh_n(\\Phi_0)\\le h_n(\\lvert\\eta_+\\rangle\\langle\\eta_+\\rvert)\n    \\le h_n(\\lvert\\Delta_+\\rangle\\langle\\Delta_+\\rvert).\n\\]\nIn particular, for the uniform random-source model with any positive number of error labels and for its orthogonal bad-bits limit, the corresponding mixture with exactly \\(k\\) errors satisfies\n\\[\n\\frac{1}{n}h_n(\\Phi_0)\\le h_n(\\Phi_k)\n    \\le \\frac{\\gcd(k,n)}{n}\\,h_n(\\lvert\\Delta_+\\rangle\\langle\\Delta_+\\rvert).\n\\]",
+      "title": "Heralding rate bounds under photon distinguishability"
+    },
+    "zh": {
+      "contribution": "猜想用无误差输入和完全可区分输入的群对称化态夹住任意群对称化输入的预示率，并给出固定误差数的混合态界。上界系数由误差数与模式数的最大公约数决定。",
+      "credit": "Jason Saied、Jeffrey Marshall、Namit Anand 和 Eleanor G. Rieffel 提出第三节第十四号猜想。原论文证明了单输出模式的化简及单误差情形，并把固定误差数的混合态界列为猜想的推论。",
+      "motivation": "预示率决定光子提纯协议产生可用输出的频率。固定协议规模后，预示率界可说明可区分性误差对这一频率的影响。",
+      "statement": "对每个符合下述条件的 Fourier 或 Hadamard 协议及每个整数 \\(0\\le k\\le n\\)，任取每个模式恰有一个光子且恰有 \\(k\\) 处可区分性误差的输入 \\(\\lvert\\eta\\rangle\\)，并任取同样每个模式恰有一个光子且 \\(n\\) 个内部标签两两不同、均非零的输入 \\(\\lvert\\Delta\\rangle\\)。猜想断言\n\\[\nh_n(\\Phi_0)\\le h_n(\\lvert\\eta_+\\rangle\\langle\\eta_+\\rvert)\n    \\le h_n(\\lvert\\Delta_+\\rangle\\langle\\Delta_+\\rvert).\n\\]\n特别地，在误差标签数为任意正整数的均匀随机源模型及其正交坏位极限中，恰有 \\(k\\) 处误差的相应混合态满足\n\\[\n\\frac{1}{n}h_n(\\Phi_0)\\le h_n(\\Phi_k)\n    \\le \\frac{\\gcd(k,n)}{n}\\,h_n(\\lvert\\Delta_+\\rangle\\langle\\Delta_+\\rvert).\n\\]",
+      "title": "光子可区分性误差下的预示率界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-184959-A1C9-HeraldingRateBoundsUnderPhotonDistinguishability",
+  "review_scope": {
+    "boundary_cases": "Both zero errors and all modes in error are included. At zero errors the unique ensemble element is ideal and the greatest common divisor of zero and the size is the size. One error is a proved special case in the paper. The shared protocol convention excludes sizes below three.",
+    "correspondence": {
+      "conclusion": "The pure input rate lies weakly between the ideal rate and the fully distinguishable symmetrized rate. The two mixed ensembles share the ideal lower coefficient, one over the size, and the distinct-reference upper coefficient, the greatest common divisor of the error count and size divided by the size.",
+      "correspondence": "Theorem Three dot Twelve identifies the group-symmetrized heralding rate with the probability of exactly one photon in output mode zero. The rational permutation kernel calculates this event via the constant first row, and the orbit normalizers distinguish the symmetric and original input rates.",
+      "definitions": "The source uses one photon in each mode and orthonormal internal labels, with zero reserved for the ideal state. The finite Lean representation stores internal labels as natural numbers and evaluates the heralding probabilities in rational arithmetic using orthogonality and the common first row of the two transforms.",
+      "hypotheses": "The cyclic Fourier protocol has prime-power size strictly greater than two. The Sylvester Hadamard protocol has a binary translation group with at least two coordinates. The reference input has pairwise distinct nonzero labels, and the finite uniform source permits every positive number of error labels.",
+      "reviewer": "site-review-RGj-Ws-aPFK80kpsrBGxfnhO3Rul8T3mTGiPH9ylMOE",
+      "scope": "The target is the authors’ original conjecture with its fixed-error-count consequence. Sections Three A and Three D and Appendices A and B supply the protocol conventions and rate reduction. Conjecture Three dot Seven is a separate comparison across sizes.",
+      "source_statement": "Section Three, subsection D, page 18 of arXiv version four, states two ordered pairs of bounds in Conjecture Three dot Fourteen. The first compares pure group-symmetrized inputs and the second concerns their associated fixed-error-count ensembles."
+    },
+    "dependencies": "The Lean target imports Mathlib and expresses its rates by finite sums, products and cardinalities. The correspondence to the optical definition uses the source’s ideal-pattern criterion, the symmetry reduction of Theorem Three dot Twelve and the first-row projection of Appendix B.",
+    "domains": "Modes are indexed by residues in the Fourier case and binary vectors in the Hadamard case. Labels are basis indices, so each finite equality pattern with a marked ideal label is represented by natural-number labels. Both conjectural formulas are evaluated for the same fixed protocol.",
+    "nonvacuity": "The cyclic group at size three and the binary group at size four give valid instances. Finite modes admit an injective positive reference label assignment. The identity translation fixes every input at least once, and an error support exists for every allowed count, so all rate denominators are positive.",
+    "preparer": "site-publication-5ca93fa0c8f469f5ad816b38dcef4cc06adec095",
+    "reviewer": "site-review-RGj-Ws-aPFK80kpsrBGxfnhO3Rul8T3mTGiPH9ylMOE",
+    "source_sha256": "e8f587866ab18d4e57c2bb16f940a24e22c5ade51d1db9bca732df1f5100f504",
+    "target_digest": "62d0d5649c72a3f4e3284f1da64a43f1ddd5eb4e17251c9ac8c3966ae0e4abde"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason Saied",
+      "Jeffrey Marshall",
+      "Namit Anand",
+      "Eleanor G. Rieffel"
+    ],
+    "locator": "Section Three, subsection D, Conjecture Three dot Fourteen, equations Three dot Seventeen and Three dot Eighteen, page 18 of arXiv version four.",
+    "path": "README.md",
+    "prior_credit": "Saied, Marshall, Anand, and Rieffel posed the conjecture in their 2025 paper. The same paper proves the reduction from heralding to a measurement on the first output mode for group-invariant inputs in the specified protocols.",
+    "revision": "5ca93fa0c8f469f5ad816b38dcef4cc06adec095",
+    "sha256": "e8f587866ab18d4e57c2bb16f940a24e22c5ade51d1db9bca732df1f5100f504"
+  },
+  "source_digest": "e8f587866ab18d4e57c2bb16f940a24e22c5ade51d1db9bca732df1f5100f504",
+  "sources": {
+    "README.md": {
+      "sha256": "e8f587866ab18d4e57c2bb16f940a24e22c5ade51d1db9bca732df1f5100f504"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let protocol (I : Type) [Fintype I] (translate : I → I → I) : Prop :=\n    let n := Fintype.card I\n    let inverseSize : ℚ := 1 / (n : ℚ)\n    let modes : Finset I := Finset.univ\n    let translated (g : I) (labels : I → ℕ) : I → ℕ := fun i => labels (translate g i)\n    let kernel (a b : I → ℕ) : ℚ :=\n      (Finset.univ : Finset (Equiv.Perm I)).sum fun permutation =>\n        if ∀ i : I, a i = b (permutation i) then\n          inverseSize * modes.sum (fun selected =>\n            (modes.erase selected).prod fun i =>\n              (if i = permutation i then (1 : ℚ) else 0) - inverseSize)\n        else 0\n    let orbitSum (labels : I → ℕ) : ℚ :=\n      modes.sum fun g => kernel labels (translated g labels)\n    let stabilizerSize (labels : I → ℕ) : ℕ :=\n      (modes.filter fun g => translated g labels = labels).card\n    let symmetrizedRate (labels : I → ℕ) : ℚ :=\n      orbitSum labels / (stabilizerSize labels : ℚ)\n    let heraldingRate (labels : I → ℕ) : ℚ := orbitSum labels / (n : ℚ)\n    let idealRate : ℚ := symmetrizedRate (fun _ => 0)\n    let errorCount (labels : I → ℕ) : ℕ := (modes.filter fun i => labels i ≠ 0).card\n    (∀ (labels distinctLabels : I → ℕ),\n      Function.Injective distinctLabels → (∀ i, distinctLabels i ≠ 0) →\n      idealRate ≤ symmetrizedRate labels ∧\n        symmetrizedRate labels ≤ symmetrizedRate distinctLabels) ∧\n    (∀ (distinctLabels : I → ℕ),\n      Function.Injective distinctLabels → (∀ i, distinctLabels i ≠ 0) →\n      ∀ (k : ℕ), k ≤ n →\n        let bounds (rate : ℚ) : Prop :=\n          inverseSize * idealRate ≤ rate ∧\n            rate ≤ (Nat.gcd k n : ℚ) * inverseSize * symmetrizedRate distinctLabels\n        (∀ errorLabels : ℕ, 0 < errorLabels →\n          let inputs := (Finset.univ : Finset (I → Fin (errorLabels + 1))).filter\n            (fun labels => errorCount (fun i => (labels i).val) = k)\n          bounds ((inputs.sum fun labels => heraldingRate (fun i => (labels i).val)) /\n            (inputs.card : ℚ))) ∧\n        (let supports := modes.powersetCard k\n         bounds ((supports.sum fun support =>\n           heraldingRate (fun i => if i ∈ support then distinctLabels i else 0)) /\n           (supports.card : ℚ))))\n  exact\n    (∀ n p d : ℕ, 2 < n + 1 → Nat.Prime p → 0 < d → n + 1 = p ^ d →\n      protocol (Fin (n + 1)) (fun g i => i + g)) ∧\n    (∀ d : ℕ, 2 ≤ d → protocol (Fin d → Fin 2) (fun g i j => i j + g j))\n",
+    "state": "preparing",
+    "target_digest": "62d0d5649c72a3f4e3284f1da64a43f1ddd5eb4e17251c9ac8c3966ae0e4abde"
+  },
+  "target_id": "proposition"
+}

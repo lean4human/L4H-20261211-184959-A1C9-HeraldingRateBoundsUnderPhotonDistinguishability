@@ -24,6 +24,30 @@
           "value": "对每个符合条件的协议，无误差输入与完全可区分输入的群对称化态分别给出所有指定形式的群对称化输入的预示率下界和上界。猜想还给出固定误差数的混合态的预示率界。"
         }
       },
+      "review": {
+        "boundary_cases": "Both zero errors and all modes in error are included. At zero errors the unique ensemble element is ideal and the greatest common divisor of zero and the size is the size. One error is a proved special case in the paper. The shared protocol convention excludes sizes below three.",
+        "correspondence": {
+          "conclusion": "The pure input rate lies weakly between the ideal rate and the fully distinguishable symmetrized rate. The two mixed ensembles share the ideal lower coefficient, one over the size, and the distinct-reference upper coefficient, the greatest common divisor of the error count and size divided by the size.",
+          "correspondence": "Theorem Three dot Twelve identifies the group-symmetrized heralding rate with the probability of exactly one photon in output mode zero. The rational permutation kernel calculates this event via the constant first row, and the orbit normalizers distinguish the symmetric and original input rates.",
+          "definitions": "The source uses one photon in each mode and orthonormal internal labels, with zero reserved for the ideal state. The finite Lean representation stores internal labels as natural numbers and evaluates the heralding probabilities in rational arithmetic using orthogonality and the common first row of the two transforms.",
+          "hypotheses": "The cyclic Fourier protocol has prime-power size strictly greater than two. The Sylvester Hadamard protocol has a binary translation group with at least two coordinates. The reference input has pairwise distinct nonzero labels, and the finite uniform source permits every positive number of error labels.",
+          "reviewer": "site-review-RGj-Ws-aPFK80kpsrBGxfnhO3Rul8T3mTGiPH9ylMOE",
+          "scope": "The target is the authors’ original conjecture with its fixed-error-count consequence. Sections Three A and Three D and Appendices A and B supply the protocol conventions and rate reduction. Conjecture Three dot Seven is a separate comparison across sizes.",
+          "source_statement": "Section Three, subsection D, page 18 of arXiv version four, states two ordered pairs of bounds in Conjecture Three dot Fourteen. The first compares pure group-symmetrized inputs and the second concerns their associated fixed-error-count ensembles."
+        },
+        "dependencies": "The Lean target imports Mathlib and expresses its rates by finite sums, products and cardinalities. The correspondence to the optical definition uses the source’s ideal-pattern criterion, the symmetry reduction of Theorem Three dot Twelve and the first-row projection of Appendix B.",
+        "domains": "Modes are indexed by residues in the Fourier case and binary vectors in the Hadamard case. Labels are basis indices, so each finite equality pattern with a marked ideal label is represented by natural-number labels. Both conjectural formulas are evaluated for the same fixed protocol.",
+        "evidence": {
+          "audit_sha256": "3e4b7f2475ab92a8297847d537a2bcf78b52868fcfb6eda300da0f3bfdb7b3d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a1807cac3ac0a4fe5ec68af58ac8c27ca6a87e17d3db75efd1c88af2382df1cb"
+        },
+        "nonvacuity": "The cyclic group at size three and the binary group at size four give valid instances. Finite modes admit an injective positive reference label assignment. The identity translation fixes every input at least once, and an error support exists for every allowed count, so all rate denominators are positive.",
+        "preparer": "site-publication-5ca93fa0c8f469f5ad816b38dcef4cc06adec095",
+        "reviewer": "site-review-RGj-Ws-aPFK80kpsrBGxfnhO3Rul8T3mTGiPH9ylMOE",
+        "source_sha256": "e8f587866ab18d4e57c2bb16f940a24e22c5ade51d1db9bca732df1f5100f504",
+        "target_digest": "62d0d5649c72a3f4e3284f1da64a43f1ddd5eb4e17251c9ac8c3966ae0e4abde"
+      },
       "source": {
         "authors": [
           "Jason Saied",
@@ -37,7 +61,7 @@
         "revision": "5ca93fa0c8f469f5ad816b38dcef4cc06adec095",
         "sha256": "e8f587866ab18d4e57c2bb16f940a24e22c5ade51d1db9bca732df1f5100f504"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "62d0d5649c72a3f4e3284f1da64a43f1ddd5eb4e17251c9ac8c3966ae0e4abde"
     }
   }
